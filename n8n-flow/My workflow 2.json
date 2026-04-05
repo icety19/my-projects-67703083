@@ -1,0 +1,157 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "equipment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4bef3ee9-a623-4800-8b9f-2bfdb120d8a4",
+      "name": "Webhook",
+      "webhookId": "1fc1c499-2e01-4516-876b-78037528b90d"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ",
+          "mode": "list",
+          "cachedResultName": "  ข้อมูลการเบิกอุปกรณ์  ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1008005557,
+          "mode": "list",
+          "cachedResultName": "การตอบแบบฟอร์ม 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ/edit#gid=1008005557"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "baee1a85-fa70-4590-951c-c0180ed88efe",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q7C0QkifaT5PVPky",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38e384e4-d624-4273-b17e-bbc7c4cc90e8",
+              "name": "=name",
+              "value": "={{ $json['ชื่อ - นามสกกุล'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1200c33c-ea7f-4eaf-9b07-181aeafa6d77",
+              "name": "=equipment",
+              "value": "={{ $json['   รายชื่ออุปกรณ์ '] }}",
+              "type": "string"
+            },
+            {
+              "id": "0da583f2-17b9-4988-a050-b6e13cddbc51",
+              "name": "=amount",
+              "value": "={{ $json['  จำนวนที่เบิก  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "8b716391-8b62-46f2-95ed-0938acc8822f",
+              "name": "=date",
+              "value": "={{ $json['ประทับเวลา'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "bbe9dacf-0631-43ac-b8cb-99f342d205e5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "5759fecf-a396-46a8-97dd-3bb90a0e3299",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5e696ef7-49fa-47bf-afdf-cb8555a3b5d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "01e13d0b0e4fe2f6389c43682cf9fa218c94675c5116ae446134ea6a7a1c010b"
+  },
+  "id": "c2oysxAmPPCsZy8l",
+  "tags": []
+}

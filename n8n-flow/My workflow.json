@@ -1,0 +1,119 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ",
+          "mode": "list",
+          "cachedResultName": "  ข้อมูลการเบิกอุปกรณ์  ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1008005557,
+          "mode": "list",
+          "cachedResultName": "การตอบแบบฟอร์ม 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Pr6NItCNCH0At4QNUbV0WIZXHZP6CVNxoylTQxbHeHQ/edit#gid=1008005557"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1a6a79f3-9fce-4a01-8ef6-66c86a89bec7",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "zYIm6exX7tnzrBWo",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst keys = Object.keys(data);\n\nreturn [{\n  json: {\n    to: \"65302140009@tatc.ac.th\",\n    subject: `แจ้งเตือน: มีการเบิกอุปกรณ์ใหม่`,\n    body: `\n      <div style=\"font-family: Sarabun, sans-serif; max-width: 500px; padding: 24px; background: #f8fafc; border-radius: 12px;\">\n        <h2 style=\"color: #0f172a; margin-bottom: 16px;\">📦 มีการเบิกอุปกรณ์ใหม่</h2>\n        <table style=\"width:100%; border-collapse: collapse;\">\n          ${keys.map(key => `\n          <tr style=\"border-bottom: 1px solid #e2e8f0;\">\n            <td style=\"padding: 10px 0; color: #64748b; width: 140px;\">${key}</td>\n            <td style=\"padding: 10px 0; font-weight: 600; color: #1e293b;\">${data[key] ?? '—'}</td>\n          </tr>`).join('')}\n        </table>\n        <p style=\"margin-top: 20px; font-size: 12px; color: #94a3b8;\">This email was sent automatically with n8n</p>\n      </div>\n    `\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "185f8e37-03d6-49f1-946c-1c1d127658da",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0490b566-d2ef-401e-8335-9285990663f3",
+      "name": "Send a message",
+      "webhookId": "fdd40d25-f699-4912-a198-e7a67e388b6a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Xl9CDMSA01VcRDCp",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fa4f3684-1b31-40d8-bd12-2087f403c435",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "01e13d0b0e4fe2f6389c43682cf9fa218c94675c5116ae446134ea6a7a1c010b"
+  },
+  "id": "Gf68HzvqYnlERFHz",
+  "tags": []
+}
